@@ -24,7 +24,7 @@ jobs:
             CC=clang-14 LD=ld.lld-14 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             CROSS_COMPILE_ARM32=arm-linux-gnueabihf- \
-            arch/arm64/configs/vendor/xiaomi/polaris_defconfig
+            vendor/xiaomi/polaris_defconfig
           make O=out ARCH=arm64 \
             CC=clang-14 LD=ld.lld-14 \
             CROSS_COMPILE=aarch64-linux-gnu- \
