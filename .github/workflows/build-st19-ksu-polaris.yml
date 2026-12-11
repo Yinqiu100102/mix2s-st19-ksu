@@ -15,7 +15,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential flex bison libssl-dev libncurses-dev bc cpio \
-            clang-14 lld-14 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+            clang-14 lld-14 llvm-14 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+          for t in llvm-ar llvm-nm llvm-dis llvm-readelf llvm-objdump; do sudo ln -sf /usr/bin/$t-14 /usr/local/bin/$t; done
 
       - name: Build Image.gz
         run: |
