@@ -1,0 +1,47 @@
+name: build-st19-ksu-polaris
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential flex bison libssl-dev libncurses-dev bc cpio \
+            clang-14 lld-14 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+
+      - name: Build Image.gz
+        run: |
+          set -o pipefail
+          make O=out ARCH=arm64 \
+            CC=clang-14 LD=ld.lld-14 \
+            CROSS_COMPILE=aarch64-linux-gnu- \
+            CROSS_COMPILE_ARM32=arm-linux-gnueabihf- \
+            arch/arm64/configs/vendor/xiaomi/polaris_defconfig
+          make O=out ARCH=arm64 \
+            CC=clang-14 LD=ld.lld-14 \
+            CROSS_COMPILE=aarch64-linux-gnu- \
+            CROSS_COMPILE_ARM32=arm-linux-gnueabihf- \
+            -j"$(nproc)" Image.gz
+
+      - name: Verify build
+        run: |
+          ls -la out/arch/arm64/boot/Image.gz
+          grep -c "^CONFIG_KSU=y" .config
+          strings out/arch/arm64/boot/Image.gz | grep -m 3 -i "KernelSU" || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: st19-ksu-polaris
+          path: |
+            out/arch/arm64/boot/Image.gz
+            .config
+          if-no-files-found: error
