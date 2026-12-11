@@ -21,12 +21,12 @@ jobs:
         run: |
           set -o pipefail
           make O=out ARCH=arm64 \
-            CC=clang-14 LD=ld.lld-14 \
+            CC=clang-14 LD=ld.lld-14 AR=llvm-ar-14 NM=llvm-nm-14 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             CROSS_COMPILE_ARM32=arm-linux-gnueabihf- \
             vendor/xiaomi/polaris_defconfig
           make O=out ARCH=arm64 \
-            CC=clang-14 LD=ld.lld-14 \
+            CC=clang-14 LD=ld.lld-14 AR=llvm-ar-14 NM=llvm-nm-14 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             CROSS_COMPILE_ARM32=arm-linux-gnueabihf- \
             -j"$(nproc)" Image.gz
