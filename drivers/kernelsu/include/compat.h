@@ -21,6 +21,7 @@ static inline long ksu_strncpy_from_user_nofault(char *dst, const void __user *u
 #define copy_from_user_nofault probe_user_read
 #define copy_to_user_nofault probe_user_write
 #define copy_from_kernel_nofault probe_kernel_read
+#define copy_to_kernel_nofault probe_kernel_write
 #endif
 
 #endif /* _KSU_COMPAT_H */
