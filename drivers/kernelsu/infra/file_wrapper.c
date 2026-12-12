@@ -325,8 +325,8 @@ static loff_t ksu_wrapper_remap_file_range(struct file *file_in, loff_t pos_in, 
     }
 }
 #else
-static loff_t ksu_wrapper_dedupe_file_range(struct file *file_in, u64 pos_in, struct file *file_out, u64 pos_out,
-                                            u64 dedupe_len)
+static int ksu_wrapper_dedupe_file_range(struct file *file_in, loff_t pos_in, struct file *file_out,
+                                         loff_t pos_out, u64 dedupe_len)
 {
     struct ksu_file_wrapper *data = file_in->private_data;
     struct file *orig = data->orig;
