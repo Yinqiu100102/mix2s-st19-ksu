@@ -1,4 +1,4 @@
-#include "linux/file.h"
+#include "compat.h"#include "linux/file.h"
 #include "linux/fcntl.h"
 #include "linux/namei.h"
 #include <linux/compiler_types.h>

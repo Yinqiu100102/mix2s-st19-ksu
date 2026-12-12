@@ -1,4 +1,4 @@
-#include <linux/errno.h>
+#include "compat.h"#include <linux/errno.h>
 #include <linux/err.h>
 #include <linux/fs.h>
 #include <linux/uaccess.h>
